@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tyler Nghiem Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Futura+PT:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Futura PT', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* BACKGROUND */
+    body {
+      background: url("./giphy (5).gif") no-repeat center center fixed;
+      background-size: cover;
+      color: rgb(255, 255, 255);
+    }
+
+    /* HEADER + NAV */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 20px 40px;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 10;
+    }
+
+    header nav {
+      display: flex;
+      gap: 40px;
+    }
+
+    header nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      display: inline-block;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    header nav a:hover {
+      transform: scale(1.8);
+      opacity: 0.8;
+    }
+
+    /* SECTIONS */
+    .section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .section.visible {
+      opacity: 1;
+    }
+
+    /* PROJECTS GRID */
+    #projects .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    #projects.visible .projects-grid {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PROJECT BOXES */
+    .project-box {
+      position: relative;
+      width: 100%;
+      padding-top: 133%;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+      border-radius: 10px;
+    }
+
+    .project-box img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.4s ease;
+    }
+
+    .project-box:hover img {
+      transform: scale(1.05);
+    }
+
+    /* PROJECT INFO */
+    .project-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 15px;
+      font-size: 14px;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .project-box.active img {
+      transform: scale(1.2);
+    }
+
+    .project-box.active .project-info {
+      opacity: 1;
+      transform: translateY(0%);
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="clickSound" src="./sound 1.mp3" preload="auto"></audio>
+  <audio id="bgMusic" src="./FREE 2000s x Pharrell x The Neptunes Type Beat _Swag District_.mp3" preload="auto" loop></audio>
+
+  <header>
+    <nav>
+      <a href="#home" class="navLink">HOME</a>
+      <a href="#about" class="navLink">ABOUT ME</a>
+      <a href="#projects" class="navLink">PROJECTS</a>
+      <a href="#contact" class="navLink">CONTACT</a>
+    </nav>
+  </header>
+
+  <section id="home" class="section" style="background-image: url('home.jpg'); background-size: cover; background-position: center;">
+    <img src="./TylerNghiem3dlogo.png" alt="Center Photo" style="max-width: 2000px; width: 80%; border-radius: 10px;">
+  </section>
+
+  <section id="about" class="section">
+    <img src="./nobackground.png" alt="Tyler Nghiem" style="width: 1300px; max-width:300%; border-radius:10px; margin-bottom:15px;">
+  </section>
+
+  <section id="projects" class="section">
+    <div class="projects-grid">
+      <div class="project-box" onclick="openProject(this)">
+        <img src="./BRZ.jpg">
+        <div class="project-info">Typography class – custom headline typeface + modified Subaru BRZ high-energy poster.</div>
+      </div>
+
+      <div class="project-box" onclick="openProject(this)">
+        <img src="./gundam.jpg">
+        <div class="project-info">Personal project – halftone Gundam-inspired poster with bold yellow background.</div>
+      </div>
+
+      <div class="project-box" onclick="openProject(this)">
+        <img src="./jump man.jpg">
+        <div class="project-info">Adidas OOH ad – dynamic jumping figure wearing Adidas Originals.</div>
+      </div>
+
+      <div class="project-box" onclick="openProject(this)">
+        <img src="./SK8EL poster 2 copy.jpg">
+        <div class="project-info">Production class – SK8EL skate poster, low-angle sunny boardwalk shot.</div>
+      </div>
+
+      <div class="project-box" onclick="openProject(this)">
+        <img src="./S14NISSAN.jpg">
+        <div class="project-info">Personal project – S14 poster with layered automotive visuals.</div>
+      </div>
+
+      <div class="project-box" onclick="openProject(this)">
+        <img src="./doberman.jpg">
+        <div class="project-info">Personal project – high-contrast halftone Dobermann poster.</div>
+      </div>
+
+      <div class="project-box" onclick="openProject(this)">
+        <img src="./Mustard suit man.jpg">
+        <div class="project-info">Grey Poupon ad – faceless figure with “SUBTLE • SMOOTH • SUPERIOR”.</div>
+      </div>
+
+      <div class="project-box" onclick="openProject(this)">
+        <img src="./IS350.jpg">
+        <div class="project-info">Street-style Lexus IS350 poster with graffiti backdrop.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contacts</h2>
+    <p>Email: tnnxha25@gmail.com</p>
+    <p>IG: @tylernghiemdesign</p>
+    <p>LinkedIn: Tyler Nghiem</p>
+  </section>
+
+  <script>
+    function openProject(box) {
+      const activeBox = document.querySelector('.project-box.active');
+      if (activeBox && activeBox !== box) {
+        activeBox.classList.remove('active');
+      }
+      box.classList.toggle('active');
+    }
+
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));
+
+    const clickSound = document.getElementById("clickSound");
+    const bgMusic = document.getElementById("bgMusic");
+    const navLinks = document.querySelectorAll(".navLink");
+
+    let bgStarted = false;
+
+    function startBgMusic() {
+      if (!bgStarted) {
+        bgStarted = true;
+        bgMusic.play().catch(()=>{});
+      }
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        clickSound.currentTime = 0;
+        clickSound.play();
+        startBgMusic();
+      });
+    });
+
+    document.addEventListener("click", () => startBgMusic(), { once: true });
+  </script>
+
+</body>
+</html>
